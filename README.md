@@ -243,6 +243,7 @@ Endpoint coverage matches the server's `/api/v1` endpoints 1:1:
 | Captures | `Analyse`, `ImportCapture`, `AnalyseRemoteCapture`, `ImportRemoteCapture` |
 | Capture sources | `ListCaptureSources`, `ListCaptureSourceFiles` |
 | Variable sets | `ListVariablesSets`, `Create`, `Get`, `Rename`, `ChangeMode`, `Delete` |
+| Metrics export | `GetMetricsExport`, `SaveMetricsExport`, `TestMetricsExport`, `DeleteMetricsExport` |
 
 Each endpoint exposes both a raw `*http.Response` form and a typed `*WithResponse` form. Prefer the latter for status-code + body access in one struct — see [Decoding responses](#decoding-responses) for the pattern.
 
