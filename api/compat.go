@@ -31,3 +31,17 @@ func (c *Client) List(ctx context.Context, reqEditors ...RequestEditorFn) (*http
 func (c *ClientWithResponses) ListWithResponse(ctx context.Context, reqEditors ...RequestEditorFn) (*ListResponse, error) {
 	return c.ListDomainsWithResponse(ctx, reqEditors...)
 }
+
+// The run-status values were generated unprefixed (COMPLETED, IDLE, ...)
+// until the status response gained endReason, whose COMPLETED value made
+// oapi-codegen prefix both enums. These aliases keep those callers compiling.
+const (
+	// Deprecated: use ApiRunStatusResponseStatusCOMPLETED.
+	COMPLETED = ApiRunStatusResponseStatusCOMPLETED
+	// Deprecated: use ApiRunStatusResponseStatusIDLE.
+	IDLE = ApiRunStatusResponseStatusIDLE
+	// Deprecated: use ApiRunStatusResponseStatusPAUSED.
+	PAUSED = ApiRunStatusResponseStatusPAUSED
+	// Deprecated: use ApiRunStatusResponseStatusRUNNING.
+	RUNNING = ApiRunStatusResponseStatusRUNNING
+)

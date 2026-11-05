@@ -23,3 +23,16 @@ func TestListRequestTargetsDomains(t *testing.T) {
 		t.Fatalf("NewListRequest path = %q, want /api/v1/domains", got)
 	}
 }
+
+// Compile-time pins for the unprefixed run-status constants; see compat.go.
+var _ = [...]ApiRunStatusResponseStatus{COMPLETED, IDLE, PAUSED, RUNNING}
+
+func TestRunStatusAliasesKeepTheirValues(t *testing.T) {
+	for alias, want := range map[ApiRunStatusResponseStatus]string{
+		COMPLETED: "COMPLETED", IDLE: "IDLE", PAUSED: "PAUSED", RUNNING: "RUNNING",
+	} {
+		if string(alias) != want || !alias.Valid() {
+			t.Errorf("alias %q: want %q and Valid()", alias, want)
+		}
+	}
+}

@@ -234,7 +234,7 @@ Endpoint coverage matches the server's `/api/v1` endpoints 1:1:
 
 | Tag | Methods |
 |---|---|
-| Profiles | `ListProfiles`, `CreateProfile`, `GetProfile`, `UpdateProfile`, `DeleteProfile`, `DeleteSchedule`, `ExportProfile`, `ImportProfile` |
+| Profiles | `ListProfiles`, `CreateProfile`, `GetProfile`, `UpdateProfile`, `ReplaceThresholds`, `ReplaceChecks`, `DeleteProfile`, `DeleteSchedule`, `ExportProfile`, `ImportProfile` |
 | Account | `GetAccount` |
 | Runs | `Start`, `StartRun` (with region / tags), `GetRunStatus`, `Stop`, `Pause`, `Resume` |
 | History | `ListHistory`, `ListHistoryFilters`, `GetHistoryItem`, `CompareRuns`, `DeleteRun` |
