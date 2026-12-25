@@ -33,7 +33,7 @@ API reference docs live on [pkg.go.dev](https://pkg.go.dev/github.com/trafficmor
 go get github.com/trafficmorph-gif/tm-go@latest
 
 # Reproducible builds (CI / production) — pin to an exact tag.
-go get github.com/trafficmorph-gif/tm-go@v1.1.0
+go get github.com/trafficmorph-gif/tm-go@v1.2.0
 ```
 
 ## Prerequisites
@@ -234,7 +234,7 @@ Endpoint coverage matches the server's `/api/v1` endpoints 1:1:
 
 | Tag | Methods |
 |---|---|
-| Profiles | `ListProfiles`, `CreateProfile`, `GetProfile`, `UpdateProfile`, `ReplaceThresholds`, `ReplaceChecks`, `DeleteProfile`, `DeleteSchedule`, `ExportProfile`, `ImportProfile` |
+| Profiles | `ListProfiles`, `CreateProfile`, `GetProfile`, `UpdateProfile`, `ReplaceThresholds`, `ReplaceChecks`, `DeleteProfile`, `DeleteSchedule`, `ExportProfile`, `ImportProfile`, `SetHttpAuth`, `RemoveHttpAuth`, `SetClientCertificate`, `RemoveClientCertificate`, `ListProfileFiles`, `PutProfileFile`, `DeleteProfileFile` |
 | Account | `GetAccount` |
 | Runs | `Start`, `StartRun` (with region / tags), `GetRunStatus`, `Stop`, `Pause`, `Resume` |
 | History | `ListHistory`, `ListHistoryFilters`, `GetHistoryItem`, `CompareRuns`, `DeleteRun` |
@@ -255,3 +255,8 @@ Each endpoint exposes both a raw `*http.Response` form and a typed `*WithRespons
 | API version | `tm.SpecVersion` constant (currently `"v1"`) | The `/api/v1` revision this SDK targets |
 
 Each SDK release targets one specific server `/api/v1` revision. The server preserves backwards compatibility within `/api/v1`, so SDK and server versions move independently — any tagged SDK release works against any TrafficMorph server still exposing `/api/v1`.
+
+Two things to know when the versions differ:
+
+- **Newer SDK, older server.** Endpoints the server doesn't have return 404, and profile fields it doesn't know are ignored without an error: a profile with `LoadModel` set to `USERS` would run at that many requests per second instead. Read the profile back with `GetProfile` after saving to confirm the fields were kept.
+- **Test doubles.** Minor releases add methods to `api.ClientInterface` and `api.ClientWithResponsesInterface` as the API grows. Embed the interface in your fakes so they keep compiling.
