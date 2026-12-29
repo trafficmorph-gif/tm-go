@@ -36,3 +36,14 @@ func TestRunStatusAliasesKeepTheirValues(t *testing.T) {
 		}
 	}
 }
+
+// Compile-time pins for the unprefixed load-model constants; see compat.go.
+var _ = [...]ApiProfileRequestLoadModel{RPS, USERS}
+
+func TestLoadModelAliasesKeepTheirValues(t *testing.T) {
+	for alias, want := range map[ApiProfileRequestLoadModel]string{RPS: "RPS", USERS: "USERS"} {
+		if string(alias) != want || !alias.Valid() {
+			t.Errorf("alias %q: want %q and Valid()", alias, want)
+		}
+	}
+}

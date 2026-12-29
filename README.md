@@ -33,7 +33,7 @@ API reference docs live on [pkg.go.dev](https://pkg.go.dev/github.com/trafficmor
 go get github.com/trafficmorph-gif/tm-go@latest
 
 # Reproducible builds (CI / production) — pin to an exact tag.
-go get github.com/trafficmorph-gif/tm-go@v1.2.0
+go get github.com/trafficmorph-gif/tm-go@v1.3.0
 ```
 
 ## Prerequisites
@@ -236,13 +236,14 @@ Endpoint coverage matches the server's `/api/v1` endpoints 1:1:
 |---|---|
 | Profiles | `ListProfiles`, `CreateProfile`, `GetProfile`, `UpdateProfile`, `ReplaceThresholds`, `ReplaceChecks`, `DeleteProfile`, `DeleteSchedule`, `ExportProfile`, `ImportProfile`, `SetHttpAuth`, `RemoveHttpAuth`, `SetClientCertificate`, `RemoveClientCertificate`, `ListProfileFiles`, `PutProfileFile`, `DeleteProfileFile` |
 | Account | `GetAccount` |
-| Runs | `Start`, `StartRun` (with region / tags), `GetRunStatus`, `Stop`, `Pause`, `Resume` |
-| History | `ListHistory`, `ListHistoryFilters`, `GetHistoryItem`, `CompareRuns`, `DeleteRun` |
+| Runs | `Start`, `StartRun` (with region, tags, iterations or scenarios), `GetRunStatus`, `Stop`, `Pause`, `Resume` |
+| History | `ListHistory`, `ListHistoryFilters`, `GetHistoryItem`, `GetRunRequests`, `CompareRuns`, `DeleteRun` |
 | Regions | `ListRegions` |
 | Domains | `ListDomains` (deprecated alias: `List`), `Add`, `VerifyDns`, `VerifyHttp`, `Remove` |
 | Captures | `Analyse`, `ImportCapture`, `AnalyseRemoteCapture`, `ImportRemoteCapture` |
 | Capture sources | `ListCaptureSources`, `ListCaptureSourceFiles` |
 | Variable sets | `ListVariablesSets`, `Create`, `Get`, `Rename`, `ChangeMode`, `Delete` |
+| Script modules | `ListScriptModules`, `GetScriptModule`, `PutScriptModule`, `DeleteScriptModule` |
 | Metrics export | `GetMetricsExport`, `SaveMetricsExport`, `TestMetricsExport`, `DeleteMetricsExport` |
 
 Each endpoint exposes both a raw `*http.Response` form and a typed `*WithResponse` form. Prefer the latter for status-code + body access in one struct — see [Decoding responses](#decoding-responses) for the pattern.
@@ -258,5 +259,5 @@ Each SDK release targets one specific server `/api/v1` revision. The server pres
 
 Two things to know when the versions differ:
 
-- **Newer SDK, older server.** Endpoints the server doesn't have return 404, and profile fields it doesn't know are ignored without an error: a profile with `LoadModel` set to `USERS` would run at that many requests per second instead. Read the profile back with `GetProfile` after saving to confirm the fields were kept.
+- **Newer SDK, older server.** Endpoints the server doesn't have return 404, and profile fields it doesn't know are ignored without an error: a profile with `LoadModel` set to `USERS` would run at that many requests per second instead, and `StartRun` with `Iterations` would run the whole profile. Read the profile back with `GetProfile` after saving to confirm the fields were kept.
 - **Test doubles.** Minor releases add methods to `api.ClientInterface` and `api.ClientWithResponsesInterface` as the API grows. Embed the interface in your fakes so they keep compiling.

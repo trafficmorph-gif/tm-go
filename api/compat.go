@@ -45,3 +45,12 @@ const (
 	// Deprecated: use ApiRunStatusResponseStatusRUNNING.
 	RUNNING = ApiRunStatusResponseStatusRUNNING
 )
+
+// The load-model values were generated unprefixed (RPS, USERS) until a
+// test's scenarios got a loadModel of their own, with the same values.
+const (
+	// Deprecated: use ApiProfileRequestLoadModelRPS.
+	RPS = ApiProfileRequestLoadModelRPS
+	// Deprecated: use ApiProfileRequestLoadModelUSERS.
+	USERS = ApiProfileRequestLoadModelUSERS
+)
