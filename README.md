@@ -33,7 +33,7 @@ API reference docs live on [pkg.go.dev](https://pkg.go.dev/github.com/trafficmor
 go get github.com/trafficmorph-gif/tm-go@latest
 
 # Reproducible builds (CI / production) — pin to an exact tag.
-go get github.com/trafficmorph-gif/tm-go@v1.3.0
+go get github.com/trafficmorph-gif/tm-go@v1.4.0
 ```
 
 ## Prerequisites
